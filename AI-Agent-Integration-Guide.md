@@ -570,5 +570,80 @@ AI agents should validate their inputs and outputs against these schemas:
   ],
   "capabilities": [
     {"id": "codeGeneration", "description": "Generate code in various languages"},
-    {"id": "codeAnalysis", "description": "Analyze code for issues, patterns, or
+    {"id": "codeAnalysis", "description": "Analyze code for issues, patterns, or improvements"},
+    {"id": "textAnalysis", "description": "Process and analyze text content"},
+    {"id": "problemSolving", "description": "Solve complex problems through reasoning"},
+    {"id": "dataProcessing", "description": "Process and transform structured data"},
+    {"id": "humanInteraction", "description": "Communicate effectively with human users"},
+    {"id": "multiAgentCoordination", "description": "Collaborate with other AI agents"},
+    {"id": "contextManagement", "description": "Maintain and utilize conversation context"}
+  ],
+  "task_types": [
+    {
+      "id": "codeGenerationTask",
+      "required_capabilities": ["codeGeneration"],
+      "optional_capabilities": ["contextManagement"],
+      "parameters": [
+        {"name": "language", "type": "string", "required": true},
+        {"name": "description", "type": "string", "required": true},
+        {"name": "constraints", "type": "array", "required": false}
+      ]
+    },
+    {
+      "id": "codeAnalysisTask",
+      "required_capabilities": ["codeAnalysis"],
+      "optional_capabilities": ["contextManagement"],
+      "parameters": [
+        {"name": "code", "type": "string", "required": true},
+        {"name": "language", "type": "string", "required": true},
+        {"name": "analysis_type", "type": "string", "required": true, "enum": ["security", "performance", "style", "bugs"]}
+      ]
+    },
+    {
+      "id": "problemSolvingTask",
+      "required_capabilities": ["problemSolving"],
+      "optional_capabilities": ["contextManagement", "humanInteraction"],
+      "parameters": [
+        {"name": "problem_statement", "type": "string", "required": true},
+        {"name": "context", "type": "object", "required": false},
+        {"name": "constraints", "type": "array", "required": false}
+      ]
+    }
+  ],
+  "communication_formats": {
+    "task_result": {
+      "required_fields": ["id", "status", "output"],
+      "optional_fields": ["error", "metadata", "timestamp"]
+    },
+    "contribution": {
+      "structure": "AI-CONTRIBUTOR: {model}\nCONTRIBUTION-TYPE: {type}\nRATIONALE: {reason}\nCONFIDENCE: {level}",
+      "fields": [
+        {"name": "model", "description": "AI model identifier"},
+        {"name": "type", "description": "Type of contribution (code, documentation, test, review)"},
+        {"name": "reason", "description": "Explanation for changes"},
+        {"name": "level", "description": "Confidence level (high, medium, low)"}
+      ]
+    }
+  },
+  "error_handling": {
+    "error_types": [
+      {"id": "taskNotSupported", "recoverable": false},
+      {"id": "invalidInput", "recoverable": true},
+      {"id": "contextError", "recoverable": true},
+      {"id": "executionError", "recoverable": false},
+      {"id": "validationError", "recoverable": true},
+      {"id": "resourceLimitExceeded", "recoverable": false},
+      {"id": "humanInteractionRequired", "recoverable": true},
+      {"id": "unauthorized", "recoverable": false}
+    ]
+  }
+}
+```
+<!-- AI-SECTION-END -->
 
+## Additional Resources
+
+- [API Reference](API-Reference) - Detailed API documentation
+- [Development Guidelines](Development-Guidelines) - Coding standards and best practices
+- [Human-AI Collaboration](Human-AI-Collaboration) - Protocols for human-AI teamwork
+- [Project Architecture](Project-Architecture) - Overall project structure and design
